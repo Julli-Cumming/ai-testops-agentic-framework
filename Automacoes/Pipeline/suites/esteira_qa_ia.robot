@@ -1,5 +1,5 @@
 *** Settings ***
-Documentation    Esteira de IA da TestOps QA - Orquestração BDD Web, Execução Playwright e Auditoria de Bugs (FleetLub Lubrificantes).
+Documentation    Esteira de IA da Sofist - Orquestração BDD Web, Execução Playwright e Auditoria de Bugs (Lubrax+ Lubrificantes).
 Library          BuiltIn
 Library          OperatingSystem
 Library          ../libraries/GeminiLibrary.py
@@ -9,32 +9,32 @@ Library          ../libraries/GeminiLibrary.py
 ${GHERKIN_AGENT}              qa-gherkin-specialist.md
 ${BUG_AUDITOR_AGENT}          qa-bug-auditor.md
 
-# Caminhos canônicos dos arquivos de Feature do Playwright (FleetLub Logistics B2B)
+# Caminhos canônicos dos arquivos de Feature do Playwright (Vibra Lubrificantes)
 ${PATH_LUBRAX_BUSCA}          Automacoes/Playwright/features/lubrax_busca_placa.feature
 ${PATH_LUBRAX_AGENDA}         Automacoes/Playwright/features/lubrax_agendamento.feature
 ${PATH_LUBRAX_CHECKOUT}       Automacoes/Playwright/features/lubrax_checkout.feature
-${PATH_CIF_OPCAO_B}           Automacoes/Playwright/features/programacao_cif_opcao_b.feature
+${PATH_CIF_OPCAO_B}           Automacoes/Playwright/features/agendamento_transporte_pos_pedido.feature
 
 # Variáveis dinâmicas para transporte de artefatos de falha
 ${ULTIMA_FALHA_LOG}           ${EMPTY}
 ${ULTIMA_FALHA_SCREENSHOT}    ${None}
 
 *** Test Cases ***
-Fluxo 1 - Geração, Auditoria e Sincronização BDD Web (FleetLub Recomendação de Óleo)
-    [Documentation]    Gera cenário BDD no padrão TestOps QA para busca por placa e agendamento FleetLub, realiza auditoria técnica e sincroniza com o Jira Cloud e Xray.
-    [Tags]             EsteiraReal    BDD    FleetLubWeb
+Fluxo 1 - Geração, Auditoria e Sincronização BDD Web (Lubrax+ Recomendação de Óleo)
+    [Documentation]    Gera cenário BDD no padrão Sofist para busca por placa e agendamento Lubrax+, realiza auditoria técnica e sincroniza com o Jira Cloud e Xray.
+    [Tags]             EsteiraReal    BDD    LubraxWeb
 
-    # 1. Geração do cenário no padrão TestOps QA via Agente Especialista Web
-    ${prompt}=         Set Variable    Gere um cenário de teste funcional [C] e um de regressão [R] para a jornada de Busca de Lubrificante por Placa do Veículo e Agendamento de Troca com o Checklist de 18 Itens no portal Web da FleetLub.
+    # 1. Geração do cenário no padrão Sofist via Agente Especialista Web
+    ${prompt}=         Set Variable    Gere um cenário de teste funcional [C] e um de regressão [R] para a jornada de Busca de Lubrificante por Placa do Veículo e Agendamento de Troca com o Checklist de 18 Itens no portal Web da Lubrax+.
     ${cenario}=        Chamar Gemini Com Agente    ${GHERKIN_AGENT}    ${prompt}
 
     # 2. Persistência do cenário BDD no diretório oficial do Playwright
     Salvar Cenario Feature    ${PATH_LUBRAX_BUSCA}    ${cenario}
 
-    # 3. Auditoria de conformidade técnica do Gherkin gerado contra os padrões TestOps QA Web
+    # 3. Auditoria de conformidade técnica do Gherkin gerado contra os padrões Sofist Web
     ${laudo}=          Auditar Cenario Gherkin    ${cenario}    ${BUG_AUDITOR_AGENT}
     Log To Console     \n======================================================
-    Log To Console     📋 LAUDO DE AUDITORIA DO AGENTE SOFIST (FleetLub Web):
+    Log To Console     📋 LAUDO DE AUDITORIA DO AGENTE SOFIST (Lubrax+ Web):
     Log To Console     ======================================================
     Log To Console     ${laudo}
     Log To Console     ======================================================
@@ -57,13 +57,13 @@ Fluxo 2 - Execução Real E2E Playwright Desktop com Tratamento Inteligente de F
         Fail    Falha detectada durante execução do teste Playwright Desktop: ${resultado}[spec]
     END
 
-Fluxo 3 - Execução E2E Programação CIF de Lubrificantes - Opção B (Web & Mobile)
-    [Documentation]    Executa o teste E2E do fluxo da Opção B de CIF de Lubrificantes com cadastro de transporte pós-pedido.
-    [Tags]             EsteiraReal    Playwright    E2E    B2B    OpcaoB    Lubrificantes
+Fluxo 3 - Execução E2E Agendamento Logístico de Lubrificantes - Transporte Pós-Pedido (Web & Mobile)
+    [Documentation]    Executa o teste E2E do fluxo de agendamento de transporte pós-pedido com validação de placa e janela de atendimento.
+    [Tags]             EsteiraReal    Playwright    E2E    B2B    Logistica    Lubrificantes
     [Teardown]         Tratar Falhas No Teardown
 
-    # Dispara a execução real da spec da Opção B
-    ${resultado}=      Executar Teste Playwright    tests/programacao_cif_opcao_b.spec.ts    timeout_segundos=60
+    # Dispara a execução real da spec de agendamento de transporte
+    ${resultado}=      Executar Teste Playwright    tests/agendamento_transporte_pos_pedido.spec.ts    timeout_segundos=60
 
     IF    $resultado.get('status') == 'FAIL'
         Set Suite Variable    ${ULTIMA_FALHA_LOG}           ${resultado}[output]
@@ -74,7 +74,7 @@ Fluxo 3 - Execução E2E Programação CIF de Lubrificantes - Opção B (Web & M
 *** Keywords ***
 Tratar Falhas No Teardown
     IF    $TEST_STATUS == 'FAIL'
-        Log To Console    \n[TEARDOWN] Teste falhou. Disparando Agente Auditor de Bugs TestOps QA Web...
+        Log To Console    \n[TEARDOWN] Teste falhou. Disparando Agente Auditor de Bugs Sofist Web...
         Sleep             2s
         ${log}=           Set Variable If    "${ULTIMA_FALHA_LOG}" != ""    ${ULTIMA_FALHA_LOG}    ${TEST_MESSAGE}
         ${evidencia}=     Set Variable If    "${ULTIMA_FALHA_SCREENSHOT}" != "${None}"    ${ULTIMA_FALHA_SCREENSHOT}    ${None}
