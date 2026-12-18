@@ -1,0 +1,10 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/venv/Scripts/python.exe",
+  "robot.python.executable": "${workspaceFolder}/venv/Scripts/python.exe",
+  "robot.language-server.python": "${workspaceFolder}/venv/Scripts/python.exe",
+  "robotcode.python.executable": "${workspaceFolder}/venv/Scripts/python.exe",
+  "editor.unicodeHighlight.ambiguousCharacters": false,
+  "editor.unicodeHighlight.invisibleCharacters": false,
+  "editor.unicodeHighlight.nonBasicASCII": false,
+  "python.terminal.useEnvFile": true
+}

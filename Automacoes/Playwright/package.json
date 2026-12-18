@@ -1,0 +1,29 @@
+{
+  "name": "automacao-playwright-sofist",
+  "version": "1.0.0",
+  "description": "Automação E2E com Playwright e TypeScript no padrão TestOps QA",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:mobile": "playwright test --project=\"Mobile Safari\" --project=\"Mobile Chrome\"",
+    "report": "playwright show-report"
+  },
+  "keywords": [
+    "playwright",
+    "typescript",
+    "qa",
+    "sofist",
+    "e2e",
+    "premmia"
+  ],
+  "author": "TestOps QA QA Team",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.0.0",
+    "dotenv": "^18.0.10",
+    "typescript": "^5.6.0"
+  }
+}
