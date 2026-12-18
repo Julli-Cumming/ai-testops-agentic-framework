@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { LubrificantesCatalogoPage } from '../pages/LubrificantesCatalogoPage';
 
-test.describe('Validação de Layout, Design System e UI de Lubrificantes (Lubrax+ B2B)', () => {
+test.describe('Validação de Layout, Design System e UI de Lubrificantes (TechLub B2B)', () => {
   let catalogoPage: LubrificantesCatalogoPage;
 
   test.beforeEach(async ({ page }) => {
@@ -14,7 +14,7 @@ test.describe('Validação de Layout, Design System e UI de Lubrificantes (Lubra
         contentType: 'application/json',
         body: JSON.stringify({
           produtos: [
-            { id: 1, nome: 'LUBRAX TECNO 5W-30', codigo: '0000000', embalagem: 'Tambor 200 Litros', preco: 487.20, unidade: 'Por Litro', base: 'BADUC (Padrão)', categoria: 'Automotivos', subcategoriaN3: 'Veículos pesados (diesel)', subcategoriaN4: 'Subcategoria N4 - 2' }
+            { id: 1, nome: 'TECHLUB SYNTH 5W-30', codigo: '0000000', embalagem: 'Tambor 200 Litros', preco: 487.20, unidade: 'Por Litro', base: 'BASE CENTRAL (Padrão)', categoria: 'Automotivos', subcategoriaN3: 'Veículos pesados (diesel)', subcategoriaN4: 'Subcategoria N4 - 2' }
           ]
         })
       });
@@ -23,7 +23,7 @@ test.describe('Validação de Layout, Design System e UI de Lubrificantes (Lubra
     await page.goto('/');
   });
 
-  test('[Sofist] [R] [Lubrax+ Web & Mobile - Layout Home] - Validar estrutura visual, tipografia e estados dos botões no card de Lubrificantes na Home', async ({ page }) => {
+  test('[Sofist] [R] [TechLub Web & Mobile - Layout Home] - Validar estrutura visual, tipografia e estados dos botões no card de Lubrificantes na Home', async ({ page }) => {
     await test.step('Dado que o usuário está na tela inicial', async () => {
       await expect(page.locator('body')).toBeVisible();
     });
@@ -49,7 +49,7 @@ test.describe('Validação de Layout, Design System e UI de Lubrificantes (Lubra
     });
   });
 
-  test('[Sofist] [R] [Lubrax+ Web & Mobile - Layout TOPs] - Validar contraste, paleta de cores creme e cards de destaque TOPs', async ({ page }) => {
+  test('[Sofist] [R] [TechLub Web & Mobile - Layout TOPs] - Validar contraste, paleta de cores creme e cards de destaque TOPs', async ({ page }) => {
     await test.step('Dado que o usuário acessa o catálogo geral de lubrificantes', async () => {
       await catalogoPage.acessarCatalogoDireto();
     });
@@ -73,7 +73,7 @@ test.describe('Validação de Layout, Design System e UI de Lubrificantes (Lubra
     });
   });
 
-  test('[Sofist] [R] [Lubrax+ Web & Mobile - Layout Barra Sticky] - Validar comportamento fixo sticky da barra de busca e botões', async ({ page }) => {
+  test('[Sofist] [R] [TechLub Web & Mobile - Layout Barra Sticky] - Validar comportamento fixo sticky da barra de busca e botões', async ({ page }) => {
     await test.step('Dado que o usuário está no catálogo geral', async () => {
       await catalogoPage.acessarCatalogoDireto();
     });
@@ -94,7 +94,7 @@ test.describe('Validação de Layout, Design System e UI de Lubrificantes (Lubra
     });
   });
 
-  test('[Sofist] [R] [Lubrax+ Web & Mobile - Layout Categorias & N4] - Validar estados visuais de pílulas e menu seletor N4', async ({ page }) => {
+  test('[Sofist] [R] [TechLub Web & Mobile - Layout Categorias & N4] - Validar estados visuais de pílulas e menu seletor N4', async ({ page }) => {
     await test.step('Dado que o usuário visualiza as categorias no catálogo', async () => {
       await catalogoPage.acessarCatalogoDireto();
     });
@@ -120,13 +120,13 @@ test.describe('Validação de Layout, Design System e UI de Lubrificantes (Lubra
     });
   });
 
-  test('[Sofist] [R] [Lubrax+ Web & Mobile - Layout Card Produto] - Validar alinhamento visual, imagem, tipografia e regra comercial de preço', async ({ page }) => {
+  test('[Sofist] [R] [TechLub Web & Mobile - Layout Card Produto] - Validar alinhamento visual, imagem, tipografia e regra comercial de preço', async ({ page }) => {
     await test.step('Dado que os cards de lubrificantes estão renderizados', async () => {
       await catalogoPage.acessarCatalogoDireto();
     });
 
     await test.step('Então o card de produto deve exibir nome em destaque e dados secundários com formatação correta', async () => {
-      const card = catalogoPage.obterCardProduto('LUBRAX TECNO 5W-30');
+      const card = catalogoPage.obterCardProduto('TECHLUB SYNTH 5W-30');
       if (await card.isVisible()) {
         await expect(card).toBeVisible();
         
@@ -139,7 +139,7 @@ test.describe('Validação de Layout, Design System e UI de Lubrificantes (Lubra
     });
   });
 
-  test('[Sofist] [R] [Lubrax+ Web & Mobile - Layout Modal Detalhes] - Validar backdrop escuro, modal responsivo e botão fechar', async ({ page }) => {
+  test('[Sofist] [R] [TechLub Web & Mobile - Layout Modal Detalhes] - Validar backdrop escuro, modal responsivo e botão fechar', async ({ page }) => {
     await test.step('Dado que o usuário está no catálogo e clica em "Ver detalhes"', async () => {
       await catalogoPage.acessarCatalogoDireto();
       const linkDetalhes = page.locator('text=/Ver detalhes/i').first();
@@ -159,7 +159,7 @@ test.describe('Validação de Layout, Design System e UI de Lubrificantes (Lubra
     });
   });
 
-  test('[Sofist] [R] [Lubrax+ Web & Mobile - Layout Carrinho & Acordeão] - Validar segregação visual e acordeão retrátil no checkout', async ({ page }) => {
+  test('[Sofist] [R] [TechLub Web & Mobile - Layout Carrinho & Acordeão] - Validar segregação visual e acordeão retrátil no checkout', async ({ page }) => {
     await test.step('Dado que o usuário abre o carrinho de compras', async () => {
       await catalogoPage.acessarHome();
       await catalogoPage.abrirCarrinho().catch(async () => {

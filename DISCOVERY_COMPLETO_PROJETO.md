@@ -1,7 +1,7 @@
 # Discovery Técnico Exaustivo e Engenharia Reversa do Ecossistema de QA & IA
 
 > **Projeto:** Infraestrutura de Agentes de IA, Automação de QA e Sincronização Azure DevOps  
-> **Cliente / Padrão de Engenharia:** TestOps QA / Jornadas Mobile Premmia  
+> **Cliente / Padrão de Engenharia:** TestOps QA / Jornadas Mobile Fidelidade  
 > **Frameworks Principais:** Gemini CLI (Agentic Framework), Playwright (TypeScript), Azure DevOps REST API v7.1, Google Gemini (Multimodal)  
 > **Data do Mapeamento:** 2026  
 > **Autor da Engenharia Reversa:** Arquiteto de Soluções & Engenheiro de IA  
@@ -34,7 +34,7 @@
 
 ### 1.1. Missão, Usuários e Problema Resolvido
 
-O projeto **Automação-Azure** atua como uma esteira de **Engenharia de Qualidade Contínua (QA)** e **Engenharia de Contexto para IA**, projetada para a **TestOps QA** na validação de ecossistemas móveis complexos (especificamente o ecossistema do aplicativo **Premmia** da Global Logistics Group e jornadas integradas).
+O projeto **Automação-Azure** atua como uma esteira de **Engenharia de Qualidade Contínua (QA)** e **Engenharia de Contexto para IA**, projetada para a **TestOps QA** na validação de ecossistemas móveis complexos (especificamente o ecossistema do aplicativo **Fidelidade** da Global Logistics Group e jornadas integradas).
 
 * **Problema Resolvido:** O ciclo tradicional de QA em aplicativos de fidelidade e pagamentos móveis sofre de três grandes gargalos:
   1. *Lentidão na cobertura de BDD:* Dificuldade em cruzar exaustivamente User Stories com dezenas de combinações de regras de negócios (meios de pagamento híbridos, regras de postos e regras de cupons).
@@ -53,8 +53,8 @@ O domínio abrange o ecossistema de conveniência, postos de combustíveis, prog
 1. **Abastecimento:** Seleção de postos parceiros, escolha de bomba, seleção de combustível (ex: Gasolina Grid, Etanol, Diesel), aplicação de desconto por litro e autorização de pagamento.
 2. **BR Mania:** Compras em lojas de conveniência físicas, leitura de código de barras (EAN), aplicação de cupons de produto e combos de alimentação.
 3. **FleetLub:** Serviços automotivos, agendamento de troca de óleo, seleção de filtros e checkout de produtos especializados.
-4. **Trocar Pontos (Loyalty):** Catálogo de recompensas, resgate de pontos acumulados Premmia em milhas (Smiles, Azul, Latam), vouchers e produtos.
-5. **Assinatura do Clube Premmia:** Planos recorrentes com benefícios de aceleração de pontos e mensalidade debitada em cartão.
+4. **Trocar Pontos (Loyalty):** Catálogo de recompensas, resgate de pontos acumulados Fidelidade em milhas (Smiles, Azul, Latam), vouchers e produtos.
+5. **Assinatura do Clube Fidelidade:** Planos recorrentes com benefícios de aceleração de pontos e mensalidade debitada em cartão.
 6. **Extrato e Histórico de Pagamentos:** Registro auditável de transações financeiras, estornos e créditos de pontuação.
 
 #### B. Matriz de Meios de Pagamento Suportados (Simples e Híbridos)
@@ -67,7 +67,7 @@ O sistema exige que os testes cubram fluxos simples e pagamentos híbridos (spli
 * NuPay puro e NuPay + Vale
 * Apple Pay puro e Apple Pay + Vale (iOS)
 * Google Pay puro e Google Pay + Vale (Android)
-* ValePremmia (consumo integral de saldo de fidelidade)
+* ValeFidelidade (consumo integral de saldo de fidelidade)
 
 #### C. Matriz de Cupons de Desconto
 1. Cupom percentual geral.
@@ -131,7 +131,7 @@ C:\Automacoes\Automacao-Azure\
 │   │
 │   ├── Agentes/                               # Prompts originais brutos em Markdown (legado de referência).
 │   │   ├── qa-bug-agent.md                    # Prompt original de abertura de bugs TestOps QA.
-│   │   └── qa-gherkin-agent.md                # Prompt original de cenários Gherkin Premmia.
+│   │   └── qa-gherkin-agent.md                # Prompt original de cenários Gherkin Fidelidade.
 │   │
 │   └── Playwright/                            # Projeto moderno de automação de testes E2E em TypeScript.
 │       ├── package.json                       # Dependências (@playwright/test, typescript, @types/node).
@@ -337,7 +337,7 @@ sequenceDiagram
 * **Arquivo:** `.gemini/agents/qa-gherkin-specialist.md`
 * **Tipo de Orquestração:** Especialista de Domínio / Roteador de Requisitos.
 * **Ferramentas Permitidas:** `read_file`, `run_shell_command`, `glob`, `grep_search`.
-* **Diretrizes e Persona:** Atua como QA Sênior da TestOps QA especializado nas jornadas Premmia. Cruza cada requisito com a matriz de 13 meios de pagamento e 9 tipos de cupom.
+* **Diretrizes e Persona:** Atua como QA Sênior da TestOps QA especializado nas jornadas Fidelidade. Cruza cada requisito com a matriz de 13 meios de pagamento e 9 tipos de cupom.
 * **Restrições Rígidas:**
   1. O título do cenário deve OBRIGATORIAMENTE seguir o padrão `[TestOps QA] [<Tipo>] [<Jornada> - <Meio de Pagamento/Fluxo>] - <Objetivo>`.
   2. Nunca utilizar verbos desktop genéricos ("clicar"); utilizar terminologia mobile (*tap*, *arrastar para atualizar*, *bottom sheet*).

@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { ProgramacaoPage } from '../pages/ProgramacaoPage';
 import { CadastroTransportePage } from '../pages/CadastroTransportePage';
 
-test.describe('Jornada de Agendamento Logístico e Cadastro de Transporte Pós-Pedido (Vibra B2B)', () => {
+test.describe('Jornada de Agendamento Logístico e Cadastro de Transporte Pós-Pedido (EnergyCorp B2B)', () => {
   let programacaoPage: ProgramacaoPage;
   let transportePage: CadastroTransportePage;
 

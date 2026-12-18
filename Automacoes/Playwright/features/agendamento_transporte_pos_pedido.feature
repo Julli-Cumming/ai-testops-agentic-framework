@@ -1,17 +1,17 @@
 # language: pt
-@DALU @B2B @Lubrificantes @Logistica @AgendamentoTransporte @PosPedido
+@TESTOPS @B2B @Lubrificantes @Logistica @AgendamentoTransporte @PosPedido
 Funcionalidade: Agendamento Logístico e Cadastro de Transporte Pós-Pedido de Lubrificantes (CIF & FOB)
-  Como um cliente, revendedor ou gestor logístico da Vibra Energia
+  Como um cliente, revendedor ou gestor logístico da EnergyCorp B2B
   Quero agendar a entrega (CIF) ou retirada (FOB) de lubrificantes e vincular os dados de transporte na etapa pós-pedido
   Para otimizar o tempo de operação com menor atrito e garantir a rastreabilidade da carga entre os canais Web e Mobile
 
   Contexto:
-    Dado que o usuário está autenticado na plataforma de Negócios da Vibra
+    Dado que o usuário está autenticado na plataforma de Negócios da EnergyCorp
     E possui pedidos liberados de lubrificantes na modalidade "CIF de Lubrificantes"
 
   # =========================================================================
   # FICHA TÉCNICA DO CASO DE TESTE
-  # ID História: DALU-1001
+  # ID História: TESTOPS-1001
   # Resumo: [Sofist] [C] [Web & Mobile - Agendamento Transporte Pós-Pedido] - Realizar agendamento completo com cadastro de transporte pós-pedido
   # Prioridade: Highest
   # Test Type: Cucumber
@@ -35,7 +35,7 @@ Funcionalidade: Agendamento Logístico e Cadastro de Transporte Pós-Pedido de L
 
   # =========================================================================
   # FICHA TÉCNICA DO CASO DE TESTE
-  # ID História: DALU-1002
+  # ID História: TESTOPS-1002
   # Resumo: [Sofist] [C] [Cross-Platform - Agendamento Transporte Pós-Pedido] - Validar espelhamento de programação entre Web e Mobile
   # Prioridade: High
   # Test Type: Cucumber
@@ -52,7 +52,7 @@ Funcionalidade: Agendamento Logístico e Cadastro de Transporte Pós-Pedido de L
 
   # =========================================================================
   # FICHA TÉCNICA DO CASO DE TESTE
-  # ID História: DALU-1003
+  # ID História: TESTOPS-1003
   # Resumo: [Sofist] [R] [Web & Mobile - Agendamento Transporte Pós-Pedido] - Validar bloqueio de agendamento com placa de veículo inválida
   # Prioridade: Medium
   # Test Type: Cucumber

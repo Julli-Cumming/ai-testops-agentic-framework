@@ -40,7 +40,7 @@ export class CadastroTransportePage extends BasePage {
     super(page);
 
     // Seleção de Pedido e Janela
-    this.cardPedidoDisponivel = page.locator('[data-testid="card-pedido-lubrax"], .card-pedido').first();
+    this.cardPedidoDisponivel = page.locator('[data-testid="card-pedido-techlub"], .card-pedido').first();
     this.campoDataEntrega = page.getByLabel('Data de Entrega').or(page.locator('input[type="date"]')).first();
     this.radioTurnoManha = page.locator('text=Manhã, [value="manha"]').first();
     this.radioTurnoTarde = page.locator('text=Tarde, [value="tarde"]').first();

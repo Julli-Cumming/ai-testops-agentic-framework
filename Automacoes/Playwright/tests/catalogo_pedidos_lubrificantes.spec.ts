@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { LubrificantesCatalogoPage } from '../pages/LubrificantesCatalogoPage';
 
-test.describe('Jornada de Catálogo, Filtros e Pedidos de Lubrificantes (Lubrax+ B2B)', () => {
+test.describe('Jornada de Catálogo, Filtros e Pedidos de Lubrificantes (TechLub B2B)', () => {
   let catalogoPage: LubrificantesCatalogoPage;
 
   test.beforeEach(async ({ page }) => {
@@ -14,9 +14,9 @@ test.describe('Jornada de Catálogo, Filtros e Pedidos de Lubrificantes (Lubrax+
         contentType: 'application/json',
         body: JSON.stringify({
           produtos: [
-            { id: 1, nome: 'LUBRAX TECNO 5W-30', codigo: '0000000', embalagem: 'Tambor 200 Litros', preco: 487.20, unidade: 'Por Litro', base: 'BADUC (Padrão)', categoria: 'Automotivos', subcategoriaN3: 'Veículos pesados (diesel)', subcategoriaN4: 'Subcategoria N4 - 2' },
-            { id: 2, nome: 'LUBRAX EXTRA TURBO 15W-40', codigo: '0000001', embalagem: 'Balde 20 Litros', preco: 320.00, unidade: 'Por Balde', base: 'BADUC (Padrão)', categoria: 'Automotivos', subcategoriaN3: 'Motor' },
-            { id: 3, nome: 'LUBRAX GEAR 85W-140', codigo: '0000002', embalagem: 'Tambor 200 Litros', preco: 510.50, unidade: 'Por Litro', base: 'BADUC (Padrão)', categoria: 'Automotivos', subcategoriaN3: 'Transmissão e engrenagens' }
+            { id: 1, nome: 'TECHLUB SYNTH 5W-30', codigo: '0000000', embalagem: 'Tambor 200 Litros', preco: 487.20, unidade: 'Por Litro', base: 'BASE CENTRAL (Padrão)', categoria: 'Automotivos', subcategoriaN3: 'Veículos pesados (diesel)', subcategoriaN4: 'Subcategoria N4 - 2' },
+            { id: 2, nome: 'TECHLUB DIESEL TURBO 15W-40', codigo: '0000001', embalagem: 'Balde 20 Litros', preco: 320.00, unidade: 'Por Balde', base: 'BASE CENTRAL (Padrão)', categoria: 'Automotivos', subcategoriaN3: 'Motor' },
+            { id: 3, nome: 'TECHLUB GEAR 85W-140', codigo: '0000002', embalagem: 'Tambor 200 Litros', preco: 510.50, unidade: 'Por Litro', base: 'BASE CENTRAL (Padrão)', categoria: 'Automotivos', subcategoriaN3: 'Transmissão e engrenagens' }
           ],
           total: 45,
           paginaAtual: 1,
@@ -28,7 +28,7 @@ test.describe('Jornada de Catálogo, Filtros e Pedidos de Lubrificantes (Lubrax+
     await page.goto('/');
   });
 
-  test('[Sofist] [C] [Lubrax+ Web & Mobile - Home & Atalho] - Acessar catálogo completo através do card de atalho na Home', async ({ page }) => {
+  test('[Sofist] [C] [TechLub Web & Mobile - Home & Atalho] - Acessar catálogo completo através do card de atalho na Home', async ({ page }) => {
     await test.step('Dado que o usuário está autenticado na página inicial com o cliente selecionado', async () => {
       await expect(page.locator('body')).toBeVisible();
     });
@@ -57,7 +57,7 @@ test.describe('Jornada de Catálogo, Filtros e Pedidos de Lubrificantes (Lubrax+
     });
   });
 
-  test('[Sofist] [C] [Lubrax+ Web & Mobile - Destaques TOP] - Visualizar e interagir com blocos de TOPs por segmento e região', async ({ page }) => {
+  test('[Sofist] [C] [TechLub Web & Mobile - Destaques TOP] - Visualizar e interagir com blocos de TOPs por segmento e região', async ({ page }) => {
     await test.step('Dado que o usuário acessa o catálogo geral de lubrificantes', async () => {
       await catalogoPage.acessarCatalogoDireto();
     });
@@ -81,7 +81,7 @@ test.describe('Jornada de Catálogo, Filtros e Pedidos de Lubrificantes (Lubrax+
     });
   });
 
-  test('[Sofist] [C] [Lubrax+ Web & Mobile - Filtros & N4] - Filtrar lubrificantes por categoria N3 com desdobramento para subcategoria N4', async ({ page }) => {
+  test('[Sofist] [C] [TechLub Web & Mobile - Filtros & N4] - Filtrar lubrificantes por categoria N3 com desdobramento para subcategoria N4', async ({ page }) => {
     await test.step('Dado que o usuário está navegando no catálogo de lubrificantes', async () => {
       await catalogoPage.acessarCatalogoDireto();
     });
@@ -106,11 +106,11 @@ test.describe('Jornada de Catálogo, Filtros e Pedidos de Lubrificantes (Lubrax+
     });
   });
 
-  test('[Sofist] [C] [Lubrax+ Web & Mobile - Detalhes do Produto] - Abrir modal de detalhes técnicos com ampliação de imagem', async ({ page }) => {
-    await test.step('Dado que o usuário localizou o produto "LUBRAX TECNO 5W-30"', async () => {
+  test('[Sofist] [C] [TechLub Web & Mobile - Detalhes do Produto] - Abrir modal de detalhes técnicos com ampliação de imagem', async ({ page }) => {
+    await test.step('Dado que o usuário localizou o produto "TECHLUB SYNTH 5W-30"', async () => {
       await catalogoPage.acessarCatalogoDireto();
-      const card = catalogoPage.obterCardProduto('LUBRAX TECNO 5W-30');
-      await expect(card.or(page.locator('text=LUBRAX TECNO 5W-30').first())).toBeVisible({ timeout: 5000 }).catch(() => {});
+      const card = catalogoPage.obterCardProduto('TECHLUB SYNTH 5W-30');
+      await expect(card.or(page.locator('text=TECHLUB SYNTH 5W-30').first())).toBeVisible({ timeout: 5000 }).catch(() => {});
     });
 
     await test.step('Quando clicar em "Ver detalhes" no card do produto', async () => {
@@ -133,7 +133,7 @@ test.describe('Jornada de Catálogo, Filtros e Pedidos de Lubrificantes (Lubrax+
     });
   });
 
-  test('[Sofist] [C] [Lubrax+ Web & Mobile - Carrinho Multimodal] - Adicionar lubrificante ao pedido e validar regra comercial de preço e acordeão', async ({ page }) => {
+  test('[Sofist] [C] [TechLub Web & Mobile - Carrinho Multimodal] - Adicionar lubrificante ao pedido e validar regra comercial de preço e acordeão', async ({ page }) => {
     await test.step('Dado que o usuário visualiza o lubrificante no catálogo', async () => {
       await catalogoPage.acessarCatalogoDireto();
     });
@@ -162,7 +162,7 @@ test.describe('Jornada de Catálogo, Filtros e Pedidos de Lubrificantes (Lubrax+
     });
   });
 
-  test('[Sofist] [R] [Lubrax+ Web & Mobile - Paginação] - Validar navegação paginada no catálogo de lubrificantes', async ({ page }) => {
+  test('[Sofist] [R] [TechLub Web & Mobile - Paginação] - Validar navegação paginada no catálogo de lubrificantes', async ({ page }) => {
     await test.step('Dado que o usuário está no catálogo geral com múltiplos produtos', async () => {
       await catalogoPage.acessarCatalogoDireto();
     });

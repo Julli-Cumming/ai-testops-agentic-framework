@@ -17,7 +17,7 @@ export default defineConfig({
     ['list']
   ],
   use: {
-    baseURL: process.env.BASE_URL?.trim() || 'https://premmia.qa.sofist.com.br',
+    baseURL: process.env.BASE_URL?.trim() || 'https://fidelidade.qa.sofist.com.br',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',

@@ -31,7 +31,7 @@ python .gemini/skills/azure-devops-sync/scripts/ado_client.py create-bug --title
 ### 3. Criar Test Case Estruturado com Passos XML
 Converte linhas de Gherkin/BDD em blocos XML `<steps>` (`Microsoft.VSTS.TCM.Steps`) e vincula à User Story como `TestedBy-Reverse`:
 ```powershell
-python .gemini/skills/azure-devops-sync/scripts/ado_client.py create-test-case --title "[TestOps QA] [C] [Premmia] - Validar Cupom" --steps-file "caminho/para/passos_gherkin.txt" --story-id <STORY_ID> --priority 1
+python .gemini/skills/azure-devops-sync/scripts/ado_client.py create-test-case --title "[TestOps QA] [C] [Fidelidade] - Validar Cupom" --steps-file "caminho/para/passos_gherkin.txt" --story-id <STORY_ID> --priority 1
 ```
 
 ### 4. Registrar Comentário ou Histórico na História

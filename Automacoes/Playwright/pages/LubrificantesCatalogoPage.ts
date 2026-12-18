@@ -132,7 +132,7 @@ export class LubrificantesCatalogoPage extends BasePage {
     this.cardContextoPedido = page.locator('[data-testid="order-context-card"], .order-context').first();
     this.labelRecebedor = page.locator('text=Recebedor').locator('..');
     this.labelModalidadeEntrega = page.locator('text=Modalidade de Entrega, text=CIF, text=FOB').first();
-    this.labelBaseAtendimento = page.locator('text=Base, text=BADUC').first();
+    this.labelBaseAtendimento = page.locator('text=Base, text=BASE CENTRAL').first();
     this.seletorBaseAtendimento = page.locator('[data-testid="base-selector"], text=Base').locator('..').first();
     this.alertaValidacaoBase = page.locator('text=/A base pode precisar de validação para lubrificantes/i');
     this.opcaoModalidadeCif = page.locator('text=/CIF/i').first();
@@ -185,7 +185,7 @@ export class LubrificantesCatalogoPage extends BasePage {
     this.linkVerDetalhes = page.locator('text=/Ver detalhes/i');
 
     // 7. Modal de Detalhes
-    this.modalDetalhesProduto = page.locator('[role="dialog"], [data-testid="product-details-modal"]').filter({ hasText: /LUBRAX|Detalhes/i });
+    this.modalDetalhesProduto = page.locator('[role="dialog"], [data-testid="product-details-modal"]').filter({ hasText: /TECHLUB|Detalhes/i });
     this.imagemAmpliadaProduto = this.modalDetalhesProduto.locator('img').first();
     this.tituloDetalhesProduto = this.modalDetalhesProduto.locator('h2, h3, .product-title').first();
     this.especificacoesProduto = this.modalDetalhesProduto.locator('.specs, .technical-sheet, text=/Viscosidade|Embalagem|SAE/i');
@@ -251,7 +251,7 @@ export class LubrificantesCatalogoPage extends BasePage {
   }
 
   /**
-   * Localiza o card de um produto específico pelo nome (ex: "LUBRAX TECNO 5W-30")
+   * Localiza o card de um produto específico pelo nome (ex: "TECHLUB SYNTH 5W-30")
    */
   obterCardProduto(nomeProduto: string): Locator {
     return this.page.locator('[data-testid="product-card"], .product-card, div').filter({ hasText: nomeProduto }).first();

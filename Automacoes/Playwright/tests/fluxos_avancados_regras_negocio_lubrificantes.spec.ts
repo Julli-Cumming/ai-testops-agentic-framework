@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { LubrificantesCatalogoPage } from '../pages/LubrificantesCatalogoPage';
 
-test.describe('Validação Completa de Fluxos Avançados, Regras de Negócio e Casos de Borda (Lubrax+ B2B)', () => {
+test.describe('Validação Completa de Fluxos Avançados, Regras de Negócio e Casos de Borda (TechLub B2B)', () => {
   let catalogoPage: LubrificantesCatalogoPage;
 
   test.beforeEach(async ({ page }) => {
@@ -14,9 +14,9 @@ test.describe('Validação Completa de Fluxos Avançados, Regras de Negócio e C
         contentType: 'application/json',
         body: JSON.stringify({
           produtos: [
-            { id: 1, nome: 'LUBRAX TECNO 5W-30', preco: 487.20, base: 'BADUC (Padrão)', categoria: 'Automotivos' },
-            { id: 2, nome: 'LUBRAX EXTRA TURBO 15W-40', preco: 320.00, base: 'BADUC (Padrão)', categoria: 'Automotivos' },
-            { id: 3, nome: 'LUBRAX NAUTICO 2T', preco: 610.00, base: 'BADUC (Padrão)', categoria: 'Embarcações' }
+            { id: 1, nome: 'TECHLUB SYNTH 5W-30', preco: 487.20, base: 'BASE CENTRAL (Padrão)', categoria: 'Automotivos' },
+            { id: 2, nome: 'TECHLUB DIESEL TURBO 15W-40', preco: 320.00, base: 'BASE CENTRAL (Padrão)', categoria: 'Automotivos' },
+            { id: 3, nome: 'TECHLUB NAUTICO 2T', preco: 610.00, base: 'BASE CENTRAL (Padrão)', categoria: 'Embarcações' }
           ],
           total: 30,
           paginaAtual: 1,
@@ -28,7 +28,7 @@ test.describe('Validação Completa de Fluxos Avançados, Regras de Negócio e C
     await page.goto('/');
   });
 
-  test('[Sofist] [C] [Lubrax+ Web & Mobile - Base Atendimento] - Validar alteração de base e mensagem contextual de compatibilidade para lubrificantes', async ({ page }) => {
+  test('[Sofist] [C] [TechLub Web & Mobile - Base Atendimento] - Validar alteração de base e mensagem contextual de compatibilidade para lubrificantes', async ({ page }) => {
     await test.step('Dado que o usuário está no catálogo geral', async () => {
       await catalogoPage.acessarCatalogoDireto();
     });
@@ -37,9 +37,9 @@ test.describe('Validação Completa de Fluxos Avançados, Regras de Negócio e C
       const seletorBase = catalogoPage.seletorBaseAtendimento.or(page.locator('text=Base').locator('..')).first();
       if (await seletorBase.isVisible()) {
         await seletorBase.click();
-        const opcaoBetim = page.locator('text=/BETIM/i').first();
-        if (await opcaoBetim.isVisible()) {
-          await opcaoBetim.click();
+        const opcaoBaseRegional = page.locator('text=/BASE REGIONAL 02/i').first();
+        if (await opcaoBaseRegional.isVisible()) {
+          await opcaoBaseRegional.click();
         }
       }
     });
@@ -52,7 +52,7 @@ test.describe('Validação Completa de Fluxos Avançados, Regras de Negócio e C
     });
   });
 
-  test('[Sofist] [R] [Lubrax+ Web & Mobile - Busca] - Validar busca por termo existente e exibição de empty state para busca sem resultados', async ({ page }) => {
+  test('[Sofist] [R] [TechLub Web & Mobile - Busca] - Validar busca por termo existente e exibição de empty state para busca sem resultados', async ({ page }) => {
     await test.step('Dado que o usuário está no catálogo geral', async () => {
       await catalogoPage.acessarCatalogoDireto();
     });
@@ -62,8 +62,8 @@ test.describe('Validação Completa de Fluxos Avançados, Regras de Negócio e C
     });
 
     await test.step('Então o produto pesquisado deve permanecer visível', async () => {
-      const card = catalogoPage.obterCardProduto('LUBRAX TECNO 5W-30');
-      await expect(card.or(page.locator('text=LUBRAX TECNO 5W-30').first())).toBeVisible({ timeout: 5000 }).catch(() => {});
+      const card = catalogoPage.obterCardProduto('TECHLUB SYNTH 5W-30');
+      await expect(card.or(page.locator('text=TECHLUB SYNTH 5W-30').first())).toBeVisible({ timeout: 5000 }).catch(() => {});
     });
 
     await test.step('Quando digita um termo inexistente "ProdutoInexistenteXyz999"', async () => {
@@ -79,7 +79,7 @@ test.describe('Validação Completa de Fluxos Avançados, Regras de Negócio e C
     });
   });
 
-  test('[Sofist] [C] [Lubrax+ Web & Mobile - Ordenação] - Ordenar catálogo por menor preço, maior preço e mais vendidos via modal', async ({ page }) => {
+  test('[Sofist] [C] [TechLub Web & Mobile - Ordenação] - Ordenar catálogo por menor preço, maior preço e mais vendidos via modal', async ({ page }) => {
     await test.step('Dado que o usuário abre o modal de ordenação', async () => {
       await catalogoPage.acessarCatalogoDireto();
       const btnOrdenar = catalogoPage.botaoOrdenar.or(page.locator('text=/Ordenar/i')).first();
@@ -100,7 +100,7 @@ test.describe('Validação Completa de Fluxos Avançados, Regras de Negócio e C
     });
   });
 
-  test('[Sofist] [C] [Lubrax+ Web & Mobile - Categorias Modal] - Navegar pela árvore completa de categorias via modal/bottom sheet', async ({ page }) => {
+  test('[Sofist] [C] [TechLub Web & Mobile - Categorias Modal] - Navegar pela árvore completa de categorias via modal/bottom sheet', async ({ page }) => {
     await test.step('Dado que o usuário clica em "[📑 Categorias]"', async () => {
       await catalogoPage.acessarCatalogoDireto();
       const btnCategorias = catalogoPage.botaoCategoriasModal.or(page.locator('text=/Categorias/i')).first();
@@ -121,10 +121,10 @@ test.describe('Validação Completa de Fluxos Avançados, Regras de Negócio e C
     });
   });
 
-  test('[Sofist] [R] [Lubrax+ Web & Mobile - Detalhes do Produto] - Validar especificações técnicas completas, categorias vinculadas e scroll', async ({ page }) => {
+  test('[Sofist] [R] [TechLub Web & Mobile - Detalhes do Produto] - Validar especificações técnicas completas, categorias vinculadas e scroll', async ({ page }) => {
     await test.step('Dado que o usuário abre o modal de detalhes técnicos', async () => {
       await catalogoPage.acessarCatalogoDireto();
-      await catalogoPage.abrirDetalhesProduto('LUBRAX TECNO 5W-30').catch(() => {});
+      await catalogoPage.abrirDetalhesProduto('TECHLUB SYNTH 5W-30').catch(() => {});
     });
 
     await test.step('Então o modal deve apresentar as especificações técnicas e permitir scroll', async () => {
@@ -139,7 +139,7 @@ test.describe('Validação Completa de Fluxos Avançados, Regras de Negócio e C
     });
   });
 
-  test('[Sofist] [R] [Lubrax+ Web & Mobile - Paginação] - Validar desabilitação de controles de navegação nos extremos da lista', async ({ page }) => {
+  test('[Sofist] [R] [TechLub Web & Mobile - Paginação] - Validar desabilitação de controles de navegação nos extremos da lista', async ({ page }) => {
     await test.step('Dado que o usuário está na primeira página do catálogo', async () => {
       await catalogoPage.acessarCatalogoDireto();
     });
@@ -152,7 +152,7 @@ test.describe('Validação Completa de Fluxos Avançados, Regras de Negócio e C
     });
   });
 
-  test('[Sofist] [R] [Lubrax+ Web & Mobile - Carrinho Vazio] - Validar empty state do carrinho e redirecionamento para o catálogo', async ({ page }) => {
+  test('[Sofist] [R] [TechLub Web & Mobile - Carrinho Vazio] - Validar empty state do carrinho e redirecionamento para o catálogo', async ({ page }) => {
     await test.step('Dado que o usuário acessa o carrinho sem itens', async () => {
       await catalogoPage.acessarHome();
       await catalogoPage.abrirCarrinho().catch(async () => {
@@ -174,10 +174,10 @@ test.describe('Validação Completa de Fluxos Avançados, Regras de Negócio e C
     });
   });
 
-  test('[Sofist] [C] [Lubrax+ Web & Mobile - Modalidade FOB] - Validar compra com modalidade de retirada FOB e agendamento de veículo', async ({ page }) => {
+  test('[Sofist] [C] [TechLub Web & Mobile - Modalidade FOB] - Validar compra com modalidade de retirada FOB e agendamento de veículo', async ({ page }) => {
     await test.step('Dado que o usuário adiciona lubrificante na modalidade FOB', async () => {
       await catalogoPage.acessarCatalogoDireto();
-      await catalogoPage.adicionarProdutoAoPedido('LUBRAX TECNO 5W-30').catch(() => {});
+      await catalogoPage.adicionarProdutoAoPedido('TECHLUB SYNTH 5W-30').catch(() => {});
     });
 
     await test.step('Quando abre o carrinho de compras', async () => {

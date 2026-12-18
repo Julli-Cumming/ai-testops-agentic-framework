@@ -46,5 +46,5 @@ python .gemini/skills/jira-sync/scripts/jira_client.py add-comment --key <ISSUE_
 ### 4. Criar Estrutura de Testes (Test, Test Set e Test Execution)
 Cria as issues de teste no Jira vinculadas à história:
 ```powershell
-python .gemini/skills/jira-sync/scripts/jira_client.py create-test-suite --story-key <ISSUE_KEY> --gherkin-file "Automacoes/Playwright/features/lubrax_busca_placa.feature"
+python .gemini/skills/jira-sync/scripts/jira_client.py create-test-suite --story-key <ISSUE_KEY> --gherkin-file "Automacoes/Playwright/features/techlub_busca_placa.feature"
 ```

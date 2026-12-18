@@ -18,7 +18,7 @@ export class AbastecimentoPage extends BasePage {
     this.opcaoCartaoCredito = page.getByText(/cartão de crédito cadastrado/i);
     this.btnPagarFinalizar = page.getByRole('button', { name: /pagar e finalizar|confirmar pagamento/i });
     this.msgSucesso = page.getByText(/abastecimento concluído com sucesso/i);
-    this.pontosCreditados = page.getByText(/pontos premmia creditados/i);
+    this.pontosCreditados = page.getByText(/pontos fidelidade creditados/i);
   }
 
   async selecionarCombustivel(): Promise<void> {
